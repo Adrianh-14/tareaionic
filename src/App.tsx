@@ -2,6 +2,11 @@ import { Redirect, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Home from './pages/Home';
+import Sumadora from './pages/Sumadora';
+import TraductorNumeros from './pages/TraductorNumeros';
+import TablaMultiplicacion from './pages/TablaMultiplicacion';
+
+import  Example  from './components/Example';  
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -37,14 +42,27 @@ setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
+   <Example />
     <IonReactRouter>
       <IonRouterOutlet>
+        
         <Route exact path="/home">
           <Home />
+
+        </Route>
+        <Route exact path="/sumadora">
+          <Sumadora />
+        </Route>
+        <Route exact path="/traductor">
+          <TraductorNumeros />
         </Route>
         <Route exact path="/">
           <Redirect to="/home" />
         </Route>
+        <Route exact path="/tabla-multiplicacion">
+          <TablaMultiplicacion />
+        </Route>
+        
       </IonRouterOutlet>
     </IonReactRouter>
   </IonApp>
